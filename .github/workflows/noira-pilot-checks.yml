@@ -4,6 +4,7 @@ on:
     paths:
       - 'noira/**'
       - '.github/workflows/noira-pilot-checks.yml'
+      - '.github/workflows/noira-federated-dry-run.yml'
 permissions:
   contents: read
 concurrency:
@@ -20,4 +21,4 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '24'
-      - run: node --test --experimental-test-coverage --test-coverage-lines=95 --test-coverage-branches=80 --test-coverage-functions=90 noira/collector.test.mjs
+      - run: node --test --experimental-test-coverage --test-coverage-lines=95 --test-coverage-branches=80 --test-coverage-functions=90 noira/collector.test.mjs noira/federated-dry-run.test.mjs
