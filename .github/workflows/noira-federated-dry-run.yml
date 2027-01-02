@@ -1,0 +1,28 @@
+name: Noira federated dry run
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: noira-federated-dry-run
+  cancel-in-progress: false
+jobs:
+  dry-run:
+    if: github.repository == 'VNE-Importers/.github' && github.ref == 'refs/heads/main' && vars.NOIRA_PILOT_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+      - name: Read-only scoped pilot
+        env:
+          NOIRA_PILOT_ENABLED: ${{ vars.NOIRA_PILOT_ENABLED }}
+          NOIRA_APP_CLIENT_ID: ${{ vars.NOIRA_APP_CLIENT_ID }}
+        run: node noira/federated-dry-run.mjs
